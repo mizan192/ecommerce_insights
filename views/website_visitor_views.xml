@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <!-- Inherit website.track tree view to add behavior fields -->
+        <record id="website_track_view_list_inherit" model="ir.ui.view">
+            <field name="name">website.track.view.list.inherit</field>
+            <field name="model">website.track</field>
+            <field name="inherit_id" ref="website.website_visitor_page_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <field name="action_type"/>
+                    <field name="product_id"/>
+                    <field name="sale_order_id"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <!-- Inherit website.visitor form view to add behavior stats -->
+        <record id="website_visitor_view_form_behavior_stats" model="ir.ui.view">
+            <field name="name">website.visitor.view.form.behavior.stats</field>
+            <field name="model">website.visitor</field>
+            <field name="inherit_id" ref="website.website_visitor_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@id='visits']" position="inside">
+                    <field name="add_to_cart_count" string="Add to Cart Count"/>
+                    <field name="purchase_count" string="Purchase Count"/>
+                </xpath>
+            </field>
+        </record>
+
+
+
+
+
+    </data>
+</odoo>
